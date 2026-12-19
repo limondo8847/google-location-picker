@@ -1,0 +1,242 @@
+/* ===== 国セレクター：「ツール」ボタンと同じ見た目 ===== */
+.glp-root {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  /* 「ツール」側の右マージンを打ち消して、タブ間と同じ間隔にする */
+  margin-left: -8px;
+}
+
+.glp-btn {
+  display: flex;
+  /* 「ツール」と同じくベースラインを下寄せにする */
+  align-items: flex-end;
+  height: 48px;
+  padding: 0 12px 11px 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  font: 500 14px/20px Arial, sans-serif;
+  color: #70757a;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+.glp-btn:hover,
+.glp-btn.glp-open {
+  color: #1f1f1f;
+}
+.glp-btn:focus-visible {
+  box-shadow: inset 0 0 0 2px #1a73e8;
+}
+.glp-btn.glp-active {
+  color: #1f1f1f;
+}
+.glp-label {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.glp-caret {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+}
+.glp-caret svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  transition: transform 0.15s ease;
+}
+.glp-btn.glp-open .glp-caret svg {
+  transform: rotate(180deg);
+}
+
+/* ダークテーマ（Google 側のテーマに追従） */
+.glp-root.glp-dark .glp-btn {
+  color: #9aa0a6;
+}
+.glp-root.glp-dark .glp-btn:hover,
+.glp-root.glp-dark .glp-btn.glp-open,
+.glp-root.glp-dark .glp-btn.glp-active {
+  color: #e8eaed;
+}
+.glp-root.glp-dark .glp-btn:focus-visible {
+  box-shadow: inset 0 0 0 2px #8ab4f8;
+}
+
+/* ===== メニュー（Google のポップアップメニュー風） ===== */
+.glp-menu {
+  --glp-bg: #fff;
+  --glp-text: #1f1f1f;
+  --glp-muted: #70757a;
+  --glp-line: #dadce0;
+  --glp-hover: rgba(31, 31, 31, 0.08);
+  --glp-field: #f1f3f4;
+  --glp-accent: #1a73e8;
+
+  position: fixed;
+  z-index: 2147483000;
+  width: 296px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 8px 0 0;
+  background: var(--glp-bg);
+  color: var(--glp-text);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.12);
+  font: 14px/20px Arial, sans-serif;
+  text-align: left;
+  animation: glp-in 0.12s ease-out;
+}
+.glp-menu.glp-dark {
+  --glp-bg: #303134;
+  --glp-text: #e8eaed;
+  --glp-muted: #9aa0a6;
+  --glp-line: #5f6368;
+  --glp-hover: rgba(232, 234, 237, 0.08);
+  --glp-field: #202124;
+  --glp-accent: #8ab4f8;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+@keyframes glp-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.glp-menu * {
+  box-sizing: border-box;
+}
+
+/* 検索欄 */
+.glp-search {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  margin: 0 12px 8px;
+  padding: 0 14px;
+  background: var(--glp-field);
+  border-radius: 20px;
+  border: 1px solid transparent;
+}
+.glp-search:focus-within {
+  border-color: var(--glp-accent);
+  background: var(--glp-bg);
+}
+.glp-search svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  fill: var(--glp-muted);
+}
+.glp-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--glp-text);
+  font: 14px Arial, sans-serif;
+}
+.glp-search input::placeholder {
+  color: var(--glp-muted);
+}
+
+/* リスト */
+.glp-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--glp-line) transparent;
+}
+.glp-group {
+  padding: 12px 16px 4px 44px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--glp-muted);
+}
+.glp-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 16px 0 44px;
+  cursor: pointer;
+  color: var(--glp-text);
+}
+.glp-item.glp-hover {
+  background: var(--glp-hover);
+}
+.glp-item.glp-selected {
+  font-weight: 500;
+}
+.glp-check {
+  position: absolute;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  fill: var(--glp-text);
+}
+.glp-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.glp-code {
+  flex: none;
+  margin-left: 12px;
+  font-size: 12px;
+  color: var(--glp-muted);
+  font-weight: 400;
+}
+.glp-any {
+  border-bottom: 1px solid var(--glp-line);
+  margin-bottom: 4px;
+  min-height: 40px;
+}
+.glp-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--glp-muted);
+}
+.glp-item[hidden],
+.glp-group[hidden],
+.glp-empty[hidden] {
+  display: none;
+}
+
+/* フッター */
+.glp-footer {
+  flex: none;
+  border-top: 1px solid var(--glp-line);
+  padding: 6px 0;
+}
+.glp-toggle {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 16px 0 14px;
+  cursor: pointer;
+  color: var(--glp-text);
+  user-select: none;
+}
+.glp-toggle:hover {
+  background: var(--glp-hover);
+}
+.glp-toggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0 12px 0 2px;
+  accent-color: var(--glp-accent);
+  cursor: pointer;
+}
