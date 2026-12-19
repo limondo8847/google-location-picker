@@ -3,5 +3,5 @@
 
 Googleの検索画面に国選択ドロップダウンを追加します。
 
-![screenshot](img/screenshot.png)
+![screenshot](img/screenshot-ja.png)
 
